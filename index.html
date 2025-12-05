@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA Al-Ittihaad Purwokerto - Website Resmi</title>
+    <meta name="description" content="Website resmi MA Al-Ittihaad Purwokerto, menyediakan informasi lengkap tentang profil, akademik, berita, dan kegiatan sekolah">
+    <meta name="keywords" content="MA Al-Ittihaad, Madrasah Aliyah, Purwokerto, Pendidikan Islam">
+    <meta name="author" content="MA Al-Ittihaad Purwokerto">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="MA Al-Ittihaad Purwokerto">
+    <meta property="og:description" content="Website resmi MA Al-Ittihaad Purwokerto">
+    <meta property="og:image" content="https://picsum.photos/seed/maittihaad/1200/630.jpg">
+    <meta property="og:url" content="https://www.maittihaadpurwokerto.sch.id">
+    <meta property="og:type" content="website">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #1e5a8d;
+            --secondary-color: #f9a826;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #1a2a3a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .school-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .school-name span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://picsum.dev/image/1276/view" alt="️ Teknoloji Bilim');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            margin-top: 90px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e8960f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Profile Section */
+        .profile {
+            background-color: var(--light-bg);
+        }
+        
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .vision-mission-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .vision-mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vision-mission-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .vision-mission-card h3 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        /* Academic Section */
+        .academic-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .academic-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .academic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .academic-card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .academic-card-content {
+            padding: 20px;
+        }
+        
+        .academic-card-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .academic-card-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .academic-card-content a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        
+        .academic-card-content a:hover {
+            color: var(--primary-color);
+        }
+        
+        .academic-card-content a i {
+            margin-left: 5px;
+        }
+        
+        /* News Section */
+        .news {
+            background-color: var(--light-bg);
+        }
+        
+        .news-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .news-card-content {
+            padding: 20px;
+        }
+        
+        .news-date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .news-date i {
+            margin-right: 5px;
+        }
+        
+        .news-card-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .news-card-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .news-card-content a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        
+        .news-card-content a:hover {
+            color: var(--primary-color);
+        }
+        
+        .news-card-content a i {
+            margin-left: 5px;
+        }
+        
+        /* Gallery Section */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 15px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-bg);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .contact-item p {
+            margin: 0;
+            color: #666;
+        }
+        
+        .map-container {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 450px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 60px 5% 20px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 3%;
+            }
+            
+            .school-name {
+                font-size: 1.2rem;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            nav {
+                position: absolute;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero {
+                margin-top: 90px;
+                height: 80vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 200px;
+            }
+            
+            section {
+                padding: 60px 3%;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+             
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 150px;
+            }
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="Logo MA Al-Ittihaad" class="logo">
+                <div class="school-name">
+                    MA Al-Ittihaad Purwokerto
+                    <span>Mencetak Generasi Unggul dan Berkarakter</span>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Selamat Datang di MA Al-Ittihaad Purwokerto</h1>
+            <p>Menjadi lembaga pendidikan Islam yang unggul dalam prestasi akademik dan non-akademik, serta membentuk generasi yang beriman, bertaqwa, Berakhlakul Karimah, Inovatif, dan Berwawasan Lingkungan.</p>
+            <div class="cta-buttons">
+                <a href="https://forms.gle/c2rk9NK7nAKW67hM6" target="_blank" class="btn btn-primary">Daftar Sekarang</a>
+                <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile" id="profil">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Profil Madrasah</h2>
+            <p>Mengenal lebih dekat MA Al-Ittihaad Purwokerto</p>
+        </div>
+        <div class="vision-mission">
+            <div class="vision-mission-card" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="fas fa-eye"></i> Visi</h3>
+                <p>Terwujudnya Insan Bertaqwa, Berakhlakul Karimah, Berprestasi, Inovatif, dan Berwawasan Lingkungan </p>
+            </div>
+            <div class="vision-mission-card" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-bullseye"></i> Misi</h3>
+                <p>1. Mewujudkan insan madrasah yang memiliki pemahaman aqidah Islam yang kuat dalam beribadah.<br>
+                2. Menyelenggarakan pembelajaran yang menarik menyenangkan dan berkarakter.<br>
+                3. Mewujudkan insan madrasah yang mandiri, kritis, kreatif, dan inovatif.<br>
+                4. mewujudkan madrasah sebagai sumber pengembangan intelektual, IPTEK, sosial, dan berwawasan kebinekaan global.<br>
+				5. mewujudkan  madrasah yang islami, bersih, kondusif, berwawasan lingkungan, dan mendukung literasi.</p>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- News Section -->
+    <section class="news" id="berita">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Berita & Pengumuman</h2>
+            <p>Informasi terbaru dari MA Al-Ittihaad Purwokerto</p>
+        </div>
+        <div class="news-cards">
+            <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="news-card-img" style="background-image: url('https://picsum.photos/seed/maittihaad-news1/400/200.jpg')"></div>
+                <div class="news-card-content">
+                    <div class="news-date"><i class="far fa-calendar"></i> 15 Juni 2025</div>
+                    <h3>Penerimaan Siswa Baru Tahun Ajaran 2026/2027</h3>
+                    <p>Pendaftaran siswa baru MA Al-Ittihaad Purwokerto telah dibuka. Segera daftarkan putra-putri Anda untuk mendapatkan pendidikan Islam yang berkualitas.</p>
+                    <a href="#">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="news-card-img" style="background-image: url('https://picsum.photos/seed/maittihaad-news2/400/200.jpg')"></div>
+                <div class="news-card-content">
+                    <div class="news-date"><i class="far fa-calendar"></i> 10 Juni 2025</div>
+                    <h3>Prestasi Gemilang di Olimpiade Sains Nasional</h3>
+                    <p>Siswa MA Al-Ittihaad Purwokerto berhasil meraih juara 2 dalam Olimpiade Sains Nasional bidang Matematika.</p>
+                    <a href="#">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="news-card-img" style="background-image: url('https://picsum.photos/seed/maittihaad-news3/400/200.jpg')"></div>
+                <div class="news-card-content">
+                    <div class="news-date"><i class="far fa-calendar"></i> 5 Juni 2025</div>
+                    <h3>Peresmian Laboratorium Komputer Baru</h3>
+                    <p>MA Al-Ittihaad Purwokerto meresmikan laboratorium komputer baru dengan fasilitas modern untuk mendukung pembelajaran digital.</p>
+                    <a href="#">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeri">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Galeri Kegiatan</h2>
+            <p>Dokumentasi kegiatan siswa dan guru MA Al-Ittihaad Purwokerto</p>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="kegiatanIHT.jpeg" alt="Kegiatan 1">
+                <div class="gallery-overlay">
+                    <h4>Kegiatan IHT</h4>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="kegiatanpramuka.jpeg" alt="Kegiatan 2">
+                <div class="gallery-overlay">
+                    <h4>kegiatan Pramuka</h4>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                <img src="senam.jpeg" alt="Kegiatan 3">
+                <div class="gallery-overlay">
+                    <h4>pembiasaan sabtu pagi</h4>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                <img src="upacara.jpeg" alt="Kegiatan 4">
+                <div class="gallery-overlay">
+                    <h4>Upacara Bendera</h4>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+                <img src="kegiatankerjabakti.jpeg" alt="Kegiatan 5">
+                <div class="gallery-overlay">
+                    <h4>kerja bakti</h4>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                <img src="kegiatanmatsama.jpeg" alt="Kegiatan 6">
+                <div class="gallery-overlay">
+                    <h4>MATSAMA</h4>
+                </div>
+            </div>
+			 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                <img src="pramukajumat.jpeg" alt="Kegiatan 7">
+                <div class="gallery-overlay">
+                    <h4>kegiatan kepramukaan setiap jumat</h4>
+                </div>
+            </div>
+			 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                <img src="kegiatan17agustus.jpeg" alt="Kegiatan 8">
+                <div class="gallery-overlay">
+                    <h4>Memperingati HUT RI</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="kontak">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Kontak & Lokasi</h2>
+            <p>Hubungi kami atau kunjungi langsung kampus MA Al-Ittihaad Purwokerto</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-right">
+                <h3>Informasi Kontak</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Jl. Ahmad Zein RT 3 RW 2 Kelurahan Pasir Kidul, Kec. Purwokerto Utara, Kab. Banyumas, Jawa Tengah 53127</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>0851-8501-5956</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@maittihaadpurwokerto.sch.id</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Senin - Jumat: 07:00 - 15:00<br>Sabtu: 07:00 - 12:00</p>
+                </div>
+            </div>
+            <div class="map-container" data-aos="fade-left">
+                <iframe src="https://maps.app.goo.gl/8pYxat1nu1dHH6JJ9?g_st=aw" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>MA Al-Ittihaad Purwokerto</h3>
+                <p>Mencetak Generasi Unggul dan Berkarakter</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/maalittihaadpwt?igsh=MWRuOGJiazBuYTFmZA=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@al-ittihaaddarussaadah2602?si=zqKx9MnKDVHZq67O"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Link Cepat</h3>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#berita">Berita</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#">Pendaftaran Siswa Baru</a></li>
+                    <li><a href="#">Kalender Akademik</a></li>
+                    <li><a href="#">Pengumuman</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="#">Karir</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Jl. Ahmad Zein RT 3 RW 2 Kelurahan Pasir Kidul, Kec. Purwokerto Utara</li>
+                    <li><i class="fas fa-phone-alt"></i> 0851-8501-5956</li>
+                    <li><i class="fas fa-envelope"></i> info@maittihaadpurwokerto.sch.id</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 MA Al-Ittihaad Purwokerto. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('nav');
+        
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close navigation when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 90;
+                    
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Lazy loading for images
+        document.addEventListener('DOMContentLoaded', () => {
+            const lazyImages = document.querySelectorAll('img');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.add('fade-in');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            lazyImages.forEach(img => {
+                imageObserver.observe(img);
+            });
+        });
+    </script>
+</body>
+</html>
